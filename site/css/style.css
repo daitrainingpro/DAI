@@ -56,7 +56,9 @@ p + p { margin-top: 0.5rem; }
   letter-spacing: 0.03em;
 }
 .brand, .menu a { text-decoration: none; }
-.brand:hover, .menu a:hover { text-decoration: underline; }
+.menu a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 0.2em; transition: background-size 0.4s ease, opacity 0.3s ease; }
+.menu a:hover { background-size: 100% 1px; }
+.brand:hover { text-decoration: underline; }
 .menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
 
 /* Accueil : les deux ronds */
@@ -183,7 +185,7 @@ strong { font-weight: 700; }
 .visionneuse__piste { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .visionneuse__vue { box-sizing: border-box; flex: 0 0 100%; width: 100%; height: 100%; padding: 3.5rem 1rem 1rem; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; }
 .visionneuse__vue figure { position: relative; margin: 0; }
-.visionneuse__vue img { display: block; width: auto; height: auto; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 4.5rem); }
+.visionneuse__vue img { display: block; width: auto; height: calc(100dvh - 4.5rem); max-width: calc(100vw - 2rem); object-fit: contain; }
 .visionneuse__vue figcaption { position: absolute; left: 0; right: 0; bottom: 0.75rem; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 0 2px #000, 0 0 8px #000; }
 .visionneuse button { position: absolute; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: inherit; font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
 .visionneuse__fermer { top: 0.75rem; right: 0.75rem; }
@@ -195,3 +197,15 @@ strong { font-weight: 700; }
 .infos dt, .infos dd { margin: 0; padding: 0.8rem 0; border-top: 1px solid rgba(255, 255, 255, 0.25); }
 .infos dt { padding-right: 1rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8125rem; line-height: 1.9; }
 @media (max-width: 40rem) { .infos { grid-template-columns: 1fr; } .infos dt { padding-bottom: 0; } .infos dd { padding-top: 0.2rem; border-top: 0; } }
+
+/* Inspirations Casa Momo : apparition, repères numérotés, grande photo */
+@media (prefers-reduced-motion: no-preference) {
+  .affiche .rond, .tete > *, .bloc--premier > * { animation: monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rond--otto, .tete > :nth-child(2) { animation-delay: 0.15s; }
+  .rond--archives { animation-delay: 0.3s; }
+}
+@keyframes monte { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+.infos { counter-reset: info; }
+.infos dt::before { counter-increment: info; content: counter(info, decimal-leading-zero) "\00a0\00a0"; opacity: 0.55; }
+.large { margin: 0; }
+.large img { display: block; width: 100%; height: min(70svh, 56vw); object-fit: cover; }
