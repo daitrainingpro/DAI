@@ -188,3 +188,9 @@ strong { font-weight: 700; }
 .visionneuse__fermer { top: 0.75rem; right: 0.75rem; }
 .visionneuse__prec { left: 0.75rem; top: 50%; transform: translateY(-50%); }
 .visionneuse__suiv { right: 0.75rem; top: 50%; transform: translateY(-50%); }
+
+/* Infos pratiques */
+.infos { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0; margin: 1.25rem 0 0; }
+.infos dt, .infos dd { margin: 0; padding: 0.8rem 0; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.infos dt { padding-right: 1rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8125rem; line-height: 1.9; }
+@media (max-width: 40rem) { .infos { grid-template-columns: 1fr; } .infos dt { padding-bottom: 0; } .infos dd { padding-top: 0.2rem; border-top: 0; } }
