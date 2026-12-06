@@ -31,7 +31,10 @@
       c.textContent = (s.getAttribute('src') || '').split('/').pop();
       f.appendChild(im);
       f.appendChild(c);
-      p.appendChild(f);
+      var v = document.createElement('div');
+      v.className = 'visionneuse__vue';
+      v.appendChild(f);
+      p.appendChild(v);
     });
     d.showModal();
     p.scrollLeft = i * p.clientWidth;
