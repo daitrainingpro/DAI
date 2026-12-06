@@ -130,11 +130,11 @@ h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform:
 
 /* Téléphone : les ronds l'un sous l'autre */
 @media (max-width: 40rem) {
-  .affiche { aspect-ratio: auto; padding: 1rem 1.5rem 0; display: grid; gap: 3rem; }
-  .rond { position: static; width: auto; font-size: 1.25rem; }
+  .affiche { aspect-ratio: auto; padding: 0.5rem 1.5rem 0; display: grid; gap: 1.25rem; justify-items: center; }
+  .rond { position: relative; left: auto; top: auto; width: min(72vw, 42svh); font-size: 1rem; }
   .rond--otto { order: 2; }
-  .rond--archives { order: 3; width: 55%; }
-  .rond--sherwood .rond__texte, .rond--otto .rond__texte, .rond--archives .rond__texte { margin: 1rem 0 0 0; }
+  .rond--archives { order: 3; width: min(45vw, 28svh); font-size: 0.875rem; }
+  .rond .rond__texte { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 30% 10% 12%; text-align: center; white-space: normal; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85) 75%); }
 }
 
 /* Onglet actif, pied de page, transitions douces */
