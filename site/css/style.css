@@ -107,7 +107,7 @@ p + p { margin-top: 0.5rem; }
 .rond--sherwood { left: 5%; top: 11%; width: 40%; }
 .rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
 .rond--otto { left: 58%; top: 1.5%; width: 38%; }
-.rond--otto .rond__texte { margin: 8% 0 0 53%; }
+.rond--otto .rond__texte { margin: 8% 0 0 38%; }
 
 .rond--archives { left: 50%; top: 53%; width: 35%; }
 .rond--archives .rond__texte { margin: 6% 0 0 55%; }
