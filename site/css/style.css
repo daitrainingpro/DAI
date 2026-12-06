@@ -93,6 +93,10 @@ p + p { margin-top: 0.5rem; }
 .rond__img { display: block; position: relative; }
 .rond__img img + img { position: absolute; inset: 0; height: 100%; opacity: 0; animation: fondu 21s ease-in-out infinite; }
 .rond__img img:nth-child(3) { animation-delay: 7s; }
+.rond--otto .rond__img img + img { animation-duration: 27s; animation-delay: 3.5s; }
+.rond--otto .rond__img img:nth-child(3) { animation-delay: 12.5s; }
+.rond--archives .rond__img img + img { animation-duration: 34s; animation-delay: 9s; }
+.rond--archives .rond__img img:nth-child(3) { animation-delay: 20.3s; }
 @keyframes fondu { 0%, 18% { opacity: 0; } 33%, 51% { opacity: 1; } 66%, 100% { opacity: 0; } }
 .rond:hover img { transform: scale(1.03); }
 .rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
