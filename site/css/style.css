@@ -56,10 +56,10 @@ p + p { margin-top: 0.5rem; }
 /* Accueil : les deux ronds */
 .affiche {
   position: relative;
-  width: 100%;
+  width: min(100%, max(34rem, calc((100svh - 5.5rem) * 1.3656)));
   max-width: 80rem;
   margin: 0 auto;
-  aspect-ratio: 1270 / 850;
+  aspect-ratio: 1270 / 930;
   container-type: inline-size;
   scroll-margin-top: 1rem;
   margin-bottom: 3rem;
@@ -93,6 +93,9 @@ p + p { margin-top: 0.5rem; }
 .rond--otto { left: 55.5%; top: 2%; width: 38%; }
 .rond--otto .rond__texte { margin: 8% 0 0 53%; }
 
+.rond--archives { left: 60%; top: 71%; width: 14%; font-size: clamp(0.8rem, 1.5cqw, 1.2rem); }
+.rond--archives .rond__texte { margin: 8% 0 0 12%; }
+
 /* Blocs de texte */
 .bloc, .tete, .foot {
   max-width: var(--largeur);
@@ -119,15 +122,17 @@ h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; margin-
 .back { margin-bottom: 1.5rem; }
 h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 1.25rem; }
 
+.bloc--premier { border-top: 0; padding-top: 2rem; }
 .foot { border-top: 1px solid var(--texte); padding-top: 2rem; font-size: 1rem; }
 
-.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
-.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.photos { display: flex; gap: 0.5rem; margin-top: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.photos img { display: block; flex: 0 0 85%; width: 85%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; scroll-snap-align: center; }
 
 /* Téléphone : les ronds l'un sous l'autre */
 @media (max-width: 40rem) {
   .affiche { aspect-ratio: auto; padding: 1rem 1.5rem 0; display: grid; gap: 3rem; }
   .rond { position: static; width: auto; font-size: 1.25rem; }
   .rond--otto { order: 2; }
-  .rond--sherwood .rond__texte, .rond--otto .rond__texte { margin: 1rem 0 0 0; }
+  .rond--archives { order: 3; width: 55%; }
+  .rond--sherwood .rond__texte, .rond--otto .rond__texte, .rond--archives .rond__texte { margin: 1rem 0 0 0; }
 }
