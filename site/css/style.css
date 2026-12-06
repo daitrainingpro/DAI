@@ -56,10 +56,10 @@ p + p { margin-top: 0.5rem; }
 /* Accueil : les deux ronds */
 .affiche {
   position: relative;
-  width: min(100%, max(34rem, calc((100svh - 5.5rem) * 1.3656)));
+  width: min(100%, max(34rem, calc((100svh - 5.5rem) * 1.1759)));
   max-width: 80rem;
   margin: 0 auto;
-  aspect-ratio: 1270 / 930;
+  aspect-ratio: 1270 / 1080;
   container-type: inline-size;
   scroll-margin-top: 1rem;
   margin-bottom: 3rem;
@@ -88,12 +88,12 @@ p + p { margin-top: 0.5rem; }
 .rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) { .rond img { transition: none; } .rond:hover img { transform: none; } }
 .rond__texte { display: block; white-space: nowrap; }
-.rond--sherwood { left: 10%; top: 17%; width: 40%; }
+.rond--sherwood { left: 5%; top: 14%; width: 40%; }
 .rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
-.rond--otto { left: 55.5%; top: 2%; width: 38%; }
+.rond--otto { left: 58%; top: 2%; width: 38%; }
 .rond--otto .rond__texte { margin: 8% 0 0 53%; }
 
-.rond--archives { left: 60%; top: 71%; width: 14%; font-size: clamp(0.8rem, 1.5cqw, 1.2rem); }
+.rond--archives { left: 50%; top: 78%; width: 14%; font-size: clamp(0.8rem, 1.5cqw, 1.2rem); }
 .rond--archives .rond__texte { margin: 8% 0 0 12%; }
 
 /* Blocs de texte */
