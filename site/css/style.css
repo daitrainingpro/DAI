@@ -92,7 +92,6 @@ p + p { margin-top: 0.5rem; }
 }
 .rond__img { display: block; position: relative; }
 .rond__img img + img { display: none; }
-.date { display: inline-block; margin: 0.35em 0; padding: 0.2em 0.7em 0.12em; border: 1px solid currentColor; border-radius: 999px; }
 .rond__img img:nth-child(3) { animation-delay: 7s; }
 .rond--otto .rond__img img + img { animation-duration: 27s; animation-delay: 3.5s; }
 .rond--otto .rond__img img:nth-child(3) { animation-delay: 12.5s; }
