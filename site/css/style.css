@@ -136,3 +136,14 @@ h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform:
   .rond--archives { order: 3; width: 55%; }
   .rond--sherwood .rond__texte, .rond--otto .rond__texte, .rond--archives .rond__texte { margin: 1rem 0 0 0; }
 }
+
+/* Onglet actif, pied de page, transitions douces */
+.menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.35em; }
+.menu a, .brand { transition: opacity 0.3s ease; }
+.menu:hover a:not(:hover) { opacity: 0.55; }
+.legal { max-width: 38rem; font-size: 0.875rem; line-height: 1.45; opacity: 0.8; }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: ease; }
+main { animation: apparition 0.7s ease both; }
+@keyframes apparition { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } .menu a, .brand { transition: none; } }
