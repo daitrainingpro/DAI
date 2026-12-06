@@ -65,7 +65,7 @@ p + p { margin-top: 0.5rem; }
   width: min(100%, max(34rem, calc((100svh - 5.5rem) * 1.3656)));
   max-width: 80rem;
   margin: 0 auto;
-  aspect-ratio: 1270 / 1080;
+  aspect-ratio: 1270 / 1350;
   container-type: inline-size;
   scroll-margin-top: 1rem;
   margin-bottom: 3rem;
@@ -94,13 +94,13 @@ p + p { margin-top: 0.5rem; }
 .rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) { .rond img { transition: none; } .rond:hover img { transform: none; } }
 .rond__texte { display: block; white-space: nowrap; }
-.rond--sherwood { left: 5%; top: 14%; width: 40%; }
+.rond--sherwood { left: 5%; top: 11%; width: 40%; }
 .rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
-.rond--otto { left: 58%; top: 2%; width: 38%; }
+.rond--otto { left: 58%; top: 1.5%; width: 38%; }
 .rond--otto .rond__texte { margin: 8% 0 0 53%; }
 
-.rond--archives { left: 50%; top: 78%; width: 14%; font-size: clamp(0.8rem, 1.5cqw, 1.2rem); }
-.rond--archives .rond__texte { margin: 8% 0 0 12%; }
+.rond--archives { left: 50%; top: 53%; width: 35%; }
+.rond--archives .rond__texte { margin: 6% 0 0 55%; }
 
 /* Blocs de texte */
 .bloc, .tete, .foot {
@@ -140,8 +140,8 @@ h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform:
   .rond { position: static; width: auto; display: flex; align-items: center; gap: 1rem; font-size: 0.9375rem; }
   .rond img { flex: 0 0 46vw; width: 46vw; }
   .rond--otto { order: 2; flex-direction: row-reverse; text-align: right; }
-  .rond--archives { order: 3; justify-content: center; font-size: 0.8125rem; }
-  .rond--archives img { flex-basis: 26vw; width: 26vw; }
+  .rond--archives { order: 3; }
+  .rond--archives img { flex-basis: 41vw; width: 41vw; }
   .rond .rond__texte { margin: 0; white-space: normal; }
 }
 
