@@ -209,3 +209,4 @@ strong { font-weight: 700; }
 .infos dt::before { counter-increment: info; content: counter(info, decimal-leading-zero) "\00a0\00a0"; opacity: 0.55; }
 .large { margin: 0; }
 .large img { display: block; width: 100%; height: min(70svh, 56vw); object-fit: cover; }
+.sous-titre { margin: 2.75rem 0 0; font-size: 1.125rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
