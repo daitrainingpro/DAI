@@ -1,131 +1,130 @@
-/* dai.training : base noir et blanc. Couleurs et tailles se règlent ici. */
+/* dai.training : blanc sur noir, d'après la proposition graphique de Louve. */
 :root {
-  --fond: #ffffff;
-  --texte: #000000;
-  --discret: #000000;
-  --trait: #000000;
+  --fond: #000000;
+  --texte: #ffffff;
   --largeur: 44rem;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2");
+  font-family: "Ropa Sans";
+  src: url("../fonts/ropa-sans.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
   font-display: swap;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--fond); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: "Ropa Sans", "DIN Alternate", "Arial Narrow", system-ui, sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--texte); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--texte); outline-offset: 4px; }
 
 .skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--fond); padding: 0.5rem 0.75rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--fond); padding: 0.5rem 0.75rem; z-index: 2; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.top, main, .foot {
-  max-width: var(--largeur);
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
+h1, h2, p { margin: 0; font-weight: 400; }
+p + p { margin-top: 0.5rem; }
 
+/* Bandeau du haut */
 .top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--trait);
-}
-.brand { font-weight: 600; text-decoration: none; }
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.menu a { text-decoration: none; color: var(--discret); }
-.menu a:hover { color: var(--texte); }
-
-section {
-  padding: 3rem 0;
-  border-top: 1px solid var(--trait);
-  scroll-margin-top: 1rem;
-}
-.intro { border-top: 0; padding: 4rem 0 4.5rem; }
-.intro--page { padding: 2.5rem 0 3.5rem; }
-.back { margin-bottom: 2rem; }
-
-h1, h2, h3, p { margin: 0; }
-h1 {
-  font-size: clamp(3.5rem, 14vw, 6rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 1.5rem;
-}
-h1.h1-page {
-  font-size: clamp(2.25rem, 8vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-h2 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  padding: 1.5rem;
   text-transform: uppercase;
-  color: var(--discret);
-  margin-bottom: 1.5rem;
+  letter-spacing: 0.03em;
 }
-h3 { font-size: 1.0625rem; font-weight: 600; }
-p + p { margin-top: 0.5rem; }
-.lead { font-size: 1.375rem; line-height: 1.35; }
+.brand, .menu a { text-decoration: none; }
+.brand:hover, .menu a:hover { text-decoration: underline; }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
 
-.list { margin: 0; padding: 0; list-style: none; }
-.item {
-  display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 0.25rem 1.5rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--trait);
+/* Accueil : les deux ronds */
+.affiche {
+  position: relative;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  aspect-ratio: 1270 / 952;
+  container-type: inline-size;
+  scroll-margin-top: 1rem;
+  margin-bottom: 3rem;
 }
-.item:first-child { border-top: 0; padding-top: 0; }
-.item:last-child { padding-bottom: 0; }
-.item p + p { margin-top: 0; }
-.item__when { color: var(--discret); font-variant-numeric: tabular-nums; }
-.note { color: var(--discret); }
-
-.foot {
-  padding-top: 2rem;
-  padding-bottom: 3rem;
-  border-top: 1px solid var(--trait);
-  color: var(--discret);
-  font-size: 0.9375rem;
+.rond {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.12;
+  font-size: clamp(0.9rem, 2.15cqw, 1.75rem);
 }
+.rond img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+  transition: transform 0.4s ease;
+}
+.rond:hover img { transform: scale(1.03); }
+.rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
+@media (prefers-reduced-motion: reduce) { .rond img { transition: none; } .rond:hover img { transform: none; } }
+.rond__texte { display: block; white-space: nowrap; }
+.rond--sherwood { left: 10%; top: 27%; width: 40%; }
+.rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
+.rond--otto { left: 55.5%; top: 13%; width: 38%; }
+.rond--otto .rond__texte { margin: 8% 0 0 53%; }
 
-@media (max-width: 34rem) {
-  .item { grid-template-columns: 1fr; }
+/* Blocs de texte */
+.bloc, .tete, .foot {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.bloc { border-top: 1px solid var(--texte); scroll-margin-top: 1rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+.lead { font-size: 1.5rem; line-height: 1.3; }
+
+/* Page d'un workshop */
+.tete { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 2.5rem; padding-top: 2rem; }
+.tete__rond {
+  flex: 0 0 auto;
+  width: min(16rem, 70vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+}
+.tete > div { flex: 1 1 16rem; min-width: 0; }
+.back { margin-bottom: 1.5rem; }
+h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 1.25rem; }
+
+.foot { border-top: 1px solid var(--texte); padding-top: 2rem; font-size: 1rem; }
+
+/* Téléphone : les ronds l'un sous l'autre */
+@media (max-width: 40rem) {
+  .affiche { aspect-ratio: auto; padding: 1rem 1.5rem 0; display: grid; gap: 3rem; }
+  .rond { position: static; width: auto; font-size: 1.25rem; }
+  .rond--otto { order: 2; }
+  .rond--sherwood .rond__texte, .rond--otto .rond__texte { margin: 1rem 0 0 0; }
 }
