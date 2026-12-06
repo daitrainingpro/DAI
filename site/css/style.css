@@ -211,3 +211,18 @@ strong { font-weight: 700; }
 .large img { display: block; width: 100%; height: min(70svh, 56vw); object-fit: cover; }
 .sous-titre { margin: 2.75rem 0 0; font-size: 1.125rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
 .visionneuse__piste > * { flex: 0 0 100%; min-width: 100%; }
+
+/* Menu mobile en burger (hors accueil) */
+.burger__case { position: absolute; opacity: 0; pointer-events: none; }
+.burger { display: none; }
+@media (max-width: 40rem) {
+  .burger { display: block; position: relative; z-index: 30; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; cursor: pointer; }
+  .burger span, .burger span::before { content: ""; position: absolute; left: 0.6rem; right: 0.6rem; height: 1px; background: currentColor; transition: transform 0.35s ease, top 0.35s ease; }
+  .burger span { top: 1.1rem; }
+  .burger span::before { left: 0; right: 0; top: 0.55rem; }
+  .burger__case:checked + .burger span { transform: translateY(0.275rem) rotate(45deg); }
+  .burger__case:checked + .burger span::before { top: 0; transform: rotate(-90deg); }
+  .burger__case:focus-visible + .burger { outline: 1px solid currentColor; }
+  .burger ~ .menu { position: fixed; inset: 0; z-index: 20; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 1.75rem; background: #000; font-size: 1.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s; }
+  .burger__case:checked ~ .menu { opacity: 1; visibility: visible; }
+}
