@@ -6,6 +6,12 @@
 }
 
 @font-face {
+  font-family: "Chiffres";
+  src: url("../fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039, U+20AC;
+  font-display: swap;
+}
+@font-face {
   font-family: "Ropa Sans";
   src: url("../fonts/ropa-sans.woff2") format("woff2");
   font-weight: 400;
@@ -21,7 +27,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: "Ropa Sans", "DIN Alternate", "Arial Narrow", system-ui, sans-serif;
+  font-family: "Chiffres", "Ropa Sans", "DIN Alternate", "Arial Narrow", system-ui, sans-serif;
   font-size: 1.1875rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
