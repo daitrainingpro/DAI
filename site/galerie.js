@@ -26,7 +26,12 @@
       var im = new Image();
       im.src = s.currentSrc || s.src;
       im.alt = '';
-      p.appendChild(im);
+      var f = document.createElement('figure');
+      var c = document.createElement('figcaption');
+      c.textContent = (s.getAttribute('src') || '').split('/').pop();
+      f.appendChild(im);
+      f.appendChild(c);
+      p.appendChild(f);
     });
     d.showModal();
     p.scrollLeft = i * p.clientWidth;
