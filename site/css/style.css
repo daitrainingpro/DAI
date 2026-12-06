@@ -148,7 +148,7 @@ h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform:
 .photos::scroll-button(left), .bulles::scroll-button(left) { content: "\2190" / "Photos précédentes"; }
 .photos::scroll-button(right), .bulles::scroll-button(right) { content: "\2192" / "Photos suivantes"; }
 .photos::scroll-button(*):disabled, .bulles::scroll-button(*):disabled { opacity: 0.3; cursor: default; }
-@media (max-width: 40rem) { .photos img { flex-basis: 80%; width: 80%; } main .bulles img { flex-basis: calc((100% - 1rem) / 2); width: calc((100% - 1rem) / 2); } }
+@media (max-width: 40rem) { .photos img { flex-basis: 80%; width: 80%; } main .bulles img { flex-basis: 80%; width: 80%; } }
 
 /* Téléphone : les ronds l'un sous l'autre */
 @media (max-width: 40rem) {
@@ -173,8 +173,8 @@ main { animation: apparition 0.7s ease both; }
 @media (prefers-reduced-motion: reduce) { main { animation: none; } .menu a, .brand { transition: none; } }
 
 /* Galerie en bulles */
-.bulles { display: flex; gap: 1rem; margin-top: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-.bulles img { display: block; flex: 0 0 calc((100% - 2rem) / 3); scroll-snap-align: start; width: calc((100% - 2rem) / 3); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; -webkit-mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%); }
+.bulles { display: flex; gap: 0.5rem; margin-top: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; }
+.bulles img { display: block; flex: 0 0 46%; scroll-snap-align: start; width: 46%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 strong { font-weight: 700; }
 .bloc--images:not(:has(img)) { display: none; }
 
