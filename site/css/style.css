@@ -210,3 +210,4 @@ strong { font-weight: 700; }
 .large { margin: 0; }
 .large img { display: block; width: 100%; height: min(70svh, 56vw); object-fit: cover; }
 .sous-titre { margin: 2.75rem 0 0; font-size: 1.125rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
+.visionneuse__piste > * { flex: 0 0 100%; min-width: 100%; }
