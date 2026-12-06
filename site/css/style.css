@@ -45,7 +45,7 @@ p + p { margin-top: 0.5rem; }
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -59,7 +59,7 @@ p + p { margin-top: 0.5rem; }
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
-  aspect-ratio: 1270 / 952;
+  aspect-ratio: 1270 / 850;
   container-type: inline-size;
   scroll-margin-top: 1rem;
   margin-bottom: 3rem;
@@ -88,9 +88,9 @@ p + p { margin-top: 0.5rem; }
 .rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) { .rond img { transition: none; } .rond:hover img { transform: none; } }
 .rond__texte { display: block; white-space: nowrap; }
-.rond--sherwood { left: 10%; top: 27%; width: 40%; }
+.rond--sherwood { left: 10%; top: 17%; width: 40%; }
 .rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
-.rond--otto { left: 55.5%; top: 13%; width: 38%; }
+.rond--otto { left: 55.5%; top: 2%; width: 38%; }
 .rond--otto .rond__texte { margin: 8% 0 0 53%; }
 
 /* Blocs de texte */
@@ -120,6 +120,9 @@ h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; margin-
 h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 1.25rem; }
 
 .foot { border-top: 1px solid var(--texte); padding-top: 2rem; font-size: 1rem; }
+
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* Téléphone : les ronds l'un sous l'autre */
 @media (max-width: 40rem) {
