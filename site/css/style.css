@@ -205,11 +205,12 @@ strong { font-weight: 700; }
   .rond--archives { animation-delay: 0.3s; }
 }
 @keyframes monte { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
-.infos { counter-reset: info; }
-.infos dt::before { counter-increment: info; content: counter(info, decimal-leading-zero) "\00a0\00a0"; opacity: 0.55; }
+.infos dt { font-weight: 700; }
+.infos dt::before { content: "\2022\00a0\00a0"; }
+#t-infos { font-weight: 700; }
 .large { margin: 0; }
 .large img { display: block; width: 100%; height: min(70svh, 56vw); object-fit: cover; }
-.sous-titre { margin: 2.75rem 0 0; font-size: 1.125rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; }
+.sous-titre { margin: 4.75rem 0 0; font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .visionneuse__piste > * { flex: 0 0 100%; min-width: 100%; }
 
 /* Menu mobile en burger (hors accueil) */
