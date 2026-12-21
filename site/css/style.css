@@ -67,7 +67,7 @@ p + p { margin-top: 0.5rem; }
   width: min(100%, max(34rem, calc((100svh - 5.5rem) * 1.3656)));
   max-width: 80rem;
   margin: 0 auto;
-  aspect-ratio: 1270 / 1350;
+  aspect-ratio: 1270 / 930;
   container-type: inline-size;
   scroll-margin-top: 1rem;
   margin-bottom: 3rem;
@@ -104,13 +104,14 @@ p + p { margin-top: 0.5rem; }
 .rond:hover .rond__texte { text-decoration: underline; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) { .rond__img img + img { animation: none; } .rond img { transition: none; } .rond:hover img { transform: none; } }
 .rond__texte { display: block; white-space: nowrap; }
-.rond--sherwood { left: 5%; top: 11%; width: 40%; }
-.rond--sherwood .rond__texte { margin: 6% 0 0 57%; }
-.rond--otto { left: 58%; top: 1.5%; width: 38%; }
+.rond--sherwood { left: 0; top: 8%; width: 38%; }
+.rond--sherwood .rond__texte { margin: 5% 0 0 30%; }
+.rond--otto { left: 63%; top: 0; width: 36%; }
 .rond--otto .rond__texte { margin: 8% 0 0 38%; }
 
-.rond--archives { left: 50%; top: 53%; width: 35%; }
-.rond--archives .rond__texte { margin: 6% 0 0 55%; }
+.rond--archives { left: 40%; top: 62%; display: flex; align-items: center; gap: 1.1em; }
+.rond--archives .rond__img { flex: 0 0 24cqw; width: 24cqw; }
+.rond--archives .rond__texte { margin: 0; }
 
 /* Blocs de texte */
 .bloc, .tete, .foot {
